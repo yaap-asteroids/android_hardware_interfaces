@@ -1,0 +1,291 @@
+// Copyright (C) 2021 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    // See: http://go/android-license-faq
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // all of the 'license_kinds' from "hardware_interfaces_license"
+    // to get the below license kinds:
+    //   SPDX-license-identifier-Apache-2.0
+    default_applicable_licenses: ["hardware_interfaces_license"],
+}
+
+aidl_interface {
+    name: "android.hardware.bluetooth.audio",
+    vendor_available: true,
+    host_supported: true,
+    srcs: ["android/hardware/bluetooth/audio/*.aidl"],
+    stability: "vintf",
+    defaults: [
+        "system_android_hardware_audio_common_import_interface",
+    ],
+    imports: [
+        "android.hardware.common-V2",
+        "android.hardware.common.fmq-V1",
+    ],
+    backend: {
+        cpp: {
+            enabled: false,
+        },
+        rust: {
+            enabled: true,
+        },
+        java: {
+            sdk_version: "module_current",
+            enabled: false,
+        },
+        ndk: {
+            apex_available: [
+                "//apex_available:platform",
+                "com.android.bt",
+            ],
+            min_sdk_version: "31",
+        },
+    },
+    versions_with_info: [
+        {
+            version: "1",
+            imports: [
+                "android.hardware.common-V2",
+                "android.hardware.common.fmq-V1",
+                "android.hardware.audio.common-V1",
+            ],
+        },
+        {
+            version: "2",
+            imports: [
+                "android.hardware.common-V2",
+                "android.hardware.common.fmq-V1",
+                "android.hardware.audio.common-V1",
+            ],
+        },
+        {
+            version: "3",
+            imports: [
+                "android.hardware.common-V2",
+                "android.hardware.common.fmq-V1",
+                "android.hardware.audio.common-V2",
+            ],
+        },
+        {
+            version: "4",
+            imports: [
+                "android.hardware.audio.common-V3",
+                "android.hardware.common-V2",
+                "android.hardware.common.fmq-V1",
+            ],
+        },
+        {
+            version: "5",
+            imports: [
+                "android.hardware.audio.common-V4",
+                "android.hardware.common-V2",
+                "android.hardware.common.fmq-V1",
+            ],
+        },
+        {
+            version: "6",
+            imports: [
+                "android.hardware.audio.common-V5",
+                "android.hardware.common-V2",
+                "android.hardware.common.fmq-V1",
+            ],
+        },
+
+    ],
+    frozen: false,
+}
+
+soong_config_module_type_import {
+    from: "system/hardware/interfaces/media/Android.bp",
+    module_types: [
+        "vendor_audio_hal_version_aidl_defaults",
+        "vendor_audio_hal_version_cc_export_defaults",
+        "vendor_audio_hal_version_defaults",
+        "vendor_audio_hal_version_rust_defaults",
+    ],
+}
+
+// DEPRECATED: Do not use directly. Will not be updated.
+latest_android_hardware_bluetooth_audio = "android.hardware.bluetooth.audio-V6"
+// Note: This should always be one version ahead of the last frozen version
+system_android_hardware_bluetooth_audio = "android.hardware.bluetooth.audio-V7"
+
+cc_defaults {
+    name: "system_android_hardware_bluetooth_audio_ndk_shared",
+    shared_libs: [
+        system_android_hardware_bluetooth_audio + "-ndk",
+    ],
+}
+
+cc_defaults {
+    name: "system_android_hardware_bluetooth_audio_ndk_static",
+    static_libs: [
+        system_android_hardware_bluetooth_audio + "-ndk",
+    ],
+}
+
+cc_defaults {
+    name: "system_android_hardware_bluetooth_audio_ndk_android_shared",
+    target: {
+        android: {
+            shared_libs: [
+                system_android_hardware_bluetooth_audio + "-ndk",
+            ],
+        },
+    },
+}
+
+cc_defaults {
+    name: "system_android_hardware_bluetooth_audio_ndk_android_static",
+    target: {
+        android: {
+            static_libs: [
+                system_android_hardware_bluetooth_audio + "-ndk",
+            ],
+        },
+    },
+}
+
+aidl_interface_defaults {
+    name: "system_android_hardware_bluetooth_audio_import_interface",
+    imports: [
+        system_android_hardware_bluetooth_audio,
+    ],
+}
+
+rust_defaults {
+    name: "system_android_hardware_bluetooth_audio_rust",
+    rustlibs: [
+        system_android_hardware_bluetooth_audio + "-rust",
+    ],
+}
+
+rust_defaults {
+    name: "system_android_hardware_bluetooth_audio_rust_ndk_shared",
+    shared_libs: [
+        system_android_hardware_bluetooth_audio + "-ndk",
+    ],
+}
+
+vendor_audio_hal_version_defaults {
+    name: "latest_android_hardware_bluetooth_audio_ndk_shared",
+    soong_config_variables: {
+        fcm_version: {
+            SYSTEM: {
+                shared_libs: [system_android_hardware_bluetooth_audio + "-ndk"],
+            },
+            FCM_202704: {
+                shared_libs: ["android.hardware.bluetooth.audio-V7-ndk"],
+            },
+            conditions_default: {
+                shared_libs: ["android.hardware.bluetooth.audio-V6-ndk"],
+            },
+        },
+    },
+}
+
+vendor_audio_hal_version_defaults {
+    name: "latest_android_hardware_bluetooth_audio_ndk_static",
+    soong_config_variables: {
+        fcm_version: {
+            SYSTEM: {
+                static_libs: [system_android_hardware_bluetooth_audio + "-ndk"],
+            },
+            FCM_202704: {
+                static_libs: ["android.hardware.bluetooth.audio-V7-ndk"],
+            },
+            conditions_default: {
+                static_libs: ["android.hardware.bluetooth.audio-V6-ndk"],
+            },
+        },
+    },
+}
+
+cc_defaults {
+    name: "latest_android_hardware_bluetooth_audio_ndk_android_shared",
+    target: {
+        android: {
+            shared_libs: select(soong_config_variable("audio_hal", "fcm_version"), {
+                "SYSTEM": [system_android_hardware_bluetooth_audio + "-ndk"],
+                "FCM_202704": ["android.hardware.bluetooth.audio-V7-ndk"],
+                default: ["android.hardware.bluetooth.audio-V6-ndk"],
+            }),
+        },
+    },
+}
+
+cc_defaults {
+    name: "latest_android_hardware_bluetooth_audio_ndk_android_static",
+    target: {
+        android: {
+            static_libs: select(soong_config_variable("audio_hal", "fcm_version"), {
+                "SYSTEM": [system_android_hardware_bluetooth_audio + "-ndk"],
+                "FCM_202704": ["android.hardware.bluetooth.audio-V7-ndk"],
+                default: ["android.hardware.bluetooth.audio-V6-ndk"],
+            }),
+        },
+    },
+}
+
+vendor_audio_hal_version_aidl_defaults {
+    name: "latest_android_hardware_bluetooth_audio_import_interface",
+    soong_config_variables: {
+        fcm_version: {
+            SYSTEM: {
+                imports: [system_android_hardware_bluetooth_audio],
+            },
+            FCM_202704: {
+                imports: ["android.hardware.bluetooth.audio-V7"],
+            },
+            conditions_default: {
+                imports: ["android.hardware.bluetooth.audio-V6"],
+            },
+        },
+    },
+}
+
+vendor_audio_hal_version_rust_defaults {
+    name: "latest_android_hardware_bluetooth_audio_rust",
+    soong_config_variables: {
+        fcm_version: {
+            SYSTEM: {
+                rustlibs: [system_android_hardware_bluetooth_audio + "-rust"],
+            },
+            FCM_202704: {
+                rustlibs: ["android.hardware.bluetooth.audio-V7-rust"],
+            },
+            conditions_default: {
+                rustlibs: ["android.hardware.bluetooth.audio-V6-rust"],
+            },
+        },
+    },
+}
+
+vendor_audio_hal_version_rust_defaults {
+    name: "latest_android_hardware_bluetooth_audio_rust_ndk_shared",
+    soong_config_variables: {
+        fcm_version: {
+            SYSTEM: {
+                shared_libs: [system_android_hardware_bluetooth_audio + "-ndk"],
+            },
+            FCM_202704: {
+                shared_libs: ["android.hardware.bluetooth.audio-V7-ndk"],
+            },
+            conditions_default: {
+                shared_libs: ["android.hardware.bluetooth.audio-V6-ndk"],
+            },
+        },
+    },
+}

@@ -1,0 +1,65 @@
+{
+  "presubmit": [
+    {
+      "name": "neuralnetworks_utils_hal_common_test",
+      "options": [
+        {
+          "coverage-flush": "false"
+        }
+      ]
+    },
+    {
+      "name": "neuralnetworks_utils_hal_1_0_test",
+      "options": [
+        {
+          "coverage-flush": "false"
+        }
+      ]
+    },
+    {
+      "name": "neuralnetworks_utils_hal_1_1_test",
+      "options": [
+        {
+          "coverage-flush": "false"
+        }
+      ]
+    },
+    {
+      "name": "neuralnetworks_utils_hal_1_2_test",
+      "options": [
+        {
+          "coverage-flush": "false"
+        }
+      ]
+    },
+    {
+      "name": "neuralnetworks_utils_hal_1_3_test",
+      "options": [
+        {
+          "coverage-flush": "false"
+        }
+      ]
+    },
+    {
+      "name": "neuralnetworks_utils_hal_aidl_test",
+      "options": [
+        {
+          "coverage-flush": "false"
+        }
+      ]
+    }
+  ],
+  "presubmit-large": [
+    {
+      "name": "VtsHalNeuralnetworksTargetTest",
+      "options": [
+        {
+          // Do not use any sample driver except sample-all in order to reduce
+          // testing time. The other sample drivers (fast-float, quant, etc.)
+          // are subsets of sample-all.
+          "include-filter": "-*sample_float_fast*:*sample_float_slow*:*sample_minimal*:*sample_quant*"
+        }
+      ]
+    }
+  ]
+}
